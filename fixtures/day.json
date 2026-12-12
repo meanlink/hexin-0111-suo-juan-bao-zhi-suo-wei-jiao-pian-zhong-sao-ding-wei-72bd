@@ -1,0 +1,194 @@
+{
+  "intake": [
+    [
+      "register-reel",
+      "admin",
+      {
+        "callmark": "N17",
+        "film_width": 35,
+        "shelf": "F2",
+        "first_frame": 1,
+        "last_frame": 120,
+        "orientation": 1
+      }
+    ],
+    [
+      "capture-strip",
+      "operator",
+      {
+        "strip": "FINE",
+        "callmark": "N17",
+        "first_frame": 20,
+        "last_frame": 60,
+        "pixels": 1000,
+        "dpi": 1200,
+        "run": "AM",
+        "direction": 1
+      }
+    ],
+    [
+      "capture-strip",
+      "operator",
+      {
+        "strip": "OLD",
+        "callmark": "N17",
+        "first_frame": 60,
+        "last_frame": 90,
+        "pixels": 1800,
+        "dpi": 400,
+        "run": "PM",
+        "direction": -1
+      }
+    ],
+    [
+      "read-marker",
+      "operator",
+      {
+        "strip": "FINE",
+        "frame": 20,
+        "pixel": 0
+      }
+    ],
+    [
+      "read-marker",
+      "operator",
+      {
+        "strip": "FINE",
+        "frame": 40,
+        "pixel": 500
+      }
+    ],
+    [
+      "read-marker",
+      "operator",
+      {
+        "strip": "FINE",
+        "frame": 60,
+        "pixel": 1000
+      }
+    ],
+    [
+      "fit-ruler",
+      "admin",
+      {
+        "strip": "FINE",
+        "max_error": 2
+      }
+    ],
+    [
+      "catalog-page",
+      "operator",
+      {
+        "issue": "News-1951-09",
+        "page": 1,
+        "callmark": "N17",
+        "frame": 50,
+        "caption": "Morning front page"
+      }
+    ],
+    [
+      "catalog-page",
+      "operator",
+      {
+        "issue": "News-1951-09",
+        "page": 2,
+        "callmark": "N17",
+        "frame": 66,
+        "caption": "Weather digest"
+      }
+    ],
+    [
+      "catalog-page",
+      "operator",
+      {
+        "issue": "News-1951-09",
+        "page": 3,
+        "callmark": "N17",
+        "frame": 100,
+        "caption": "Corrections"
+      }
+    ]
+  ],
+  "scenario": [
+    [
+      "02-locate",
+      "locate-page",
+      "viewer",
+      {
+        "issue": "News-1951-09",
+        "page": 1
+      },
+      200,
+      {
+        "strip": "FINE",
+        "pixel": 750
+      }
+    ],
+    [
+      "03-plan",
+      "plan-rescan",
+      "operator",
+      {
+        "job": "REEL-JOB-1",
+        "request": 1,
+        "scanner": "table-03"
+      },
+      200,
+      {
+        "request": 1
+      }
+    ],
+    [
+      "issue",
+      "issue-rescan",
+      "admin",
+      {
+        "job": "REEL-JOB-1",
+        "revision": 1
+      },
+      200,
+      {
+        "state": "issued"
+      }
+    ],
+    [
+      "recheck",
+      "read-marker",
+      "operator",
+      {
+        "strip": "FINE",
+        "frame": 45,
+        "pixel": 625
+      },
+      200,
+      {}
+    ],
+    [
+      "04-degradation",
+      "locate-page",
+      "viewer",
+      {
+        "issue": "News-1951-09",
+        "page": 1
+      },
+      200,
+      {
+        "reason": "uncalibrated"
+      }
+    ],
+    [
+      "05-reject",
+      "plan-rescan",
+      "operator",
+      {
+        "job": "UNREAD",
+        "request": 2,
+        "scanner": "table-03"
+      },
+      409,
+      {
+        "error": "unverified_request"
+      }
+    ]
+  ]
+}
