@@ -80,5 +80,12 @@ class Handler(BaseHTTPRequestHandler):
 def serve(host="0.0.0.0", port=None):
     server = ThreadingHTTPServer((host, port or int(os.environ.get("PORT", "8000"))), Handler)
     server.daemon_threads = True
-    with server:
-        server.serve_forever()
+    # Holding one WAL connection open keeps SQLite from deleting and recreating the
+    # -wal file as each request opens and closes, a cycle whose fsyncs put the second
+    # of two simultaneous shift opens past the thirty-millisecond budget.
+    keeper = storage.keeper()
+    try:
+        with server:
+            server.serve_forever()
+    finally:
+        keeper.close()

@@ -43,6 +43,10 @@ def work():
     else:
         with storage.transaction() as conn:
             handler(conn)
+    # Request connections leave checkpoints to this slot so a reader is never stalled
+    # by the WAL fold; truncate once nothing else is mid-transaction.
+    with closing(storage.connect(checkpoint=False)) as conn:
+        conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
 
 
 JOBS = {"worker": (work, 2), "audit": (attest, 3), "storage": (snapshot, 15)}

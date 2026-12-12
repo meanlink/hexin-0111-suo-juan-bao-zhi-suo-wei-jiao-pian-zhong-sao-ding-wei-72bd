@@ -22,7 +22,7 @@ HTTP 先 `POST /session` 取得短期令牌，然后将 JSON 发送给 `POST /co
 - 操作员和管理员可用 `record-break`、`capture-strip`、`read-marker`、`ruler-variants`、`ruler-audit`、`catalog-page`、`locate-log`、`plan-rescan`。
 - 管理员专用 `register-reel`、`withdraw-reel`、`reject-strip`、`fit-ruler`、`issue-rescan`、`reconcile-rescans`。
 
-[值班交接](docs/shift.md)列出工作流、业务规则和故障分支。实例数据放在 `fixtures/day.json`，业务处理位于 `domain/`，`runtime/` 提供本地 HTTP、授权、审计与 SQLite WAL，`tests/` 包含回归测试。
+[值班交接](docs/shift.md)列出工作流、业务规则和故障分支。实例数据放在 `fixtures/day.json`，业务处理位于 `domain/`，`runtime/` 提供本地 HTTP、授权、审计与 SQLite WAL，`tests/` 包含回归测试。开班抽检的规则与字段见[值班交接的开班抽检一节](docs/shift.md#开班抽检)。
 
 ## 运行环境
 
